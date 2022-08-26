@@ -33,13 +33,13 @@ You can use `cli.py` programmatically. In that situation it is recommended to pa
 ### Success schema
 When the process is successful, the printed output consists of two varying keys:
 ```
-{"success": true, "path": <FILEPATH>, "payload": <PAYLOAD>}
+{"success": true, "path": <FILEPATH>, "payload": <PAYLOAD>, "base64": <BOOLEAN>}
 ```
 Key `success` is always there with boolean value `true`.
 
 When process was writing data, key `path` contains the path of the output file (string). This key also contains the path of the output file when the reading process was set to output the payload to a file.
 
-If the reading process is set to print the payload, the value of key `payload` contains the payload.
+If the reading process is set to print the payload, the value of key `payload` contains the payload. If the payload is not utf-8 decodable, it is represented as base64 encoded string and the key `base64` is set to `true` (otherwise not present).
 
 
 ### Error schema
